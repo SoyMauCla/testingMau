@@ -1,0 +1,38 @@
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "rewrites": [
+    {
+      "source": "/x365.html",
+      "destination": "/x365.html"
+    },
+    {
+      "source": "/flyback.html",
+      "destination": "/flyback.html"
+    },
+    {
+      "source": "/historia-xcaret.html",
+      "destination": "/historia-xcaret.html"
+    },
+    {
+      "source": "/mapa-xcaret.html",
+      "destination": "/mapa-xcaret.html"
+    },
+    {
+      "source": "/rci.html",
+      "destination": "/rci.html"
+    },
+    {
+      "source": "/signature.html",
+      "destination": "/signature.html"
+    },
+    {
+      "source": "/dashboard-unificado.html",
+      "destination": "/dashboard-unificado.html"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}

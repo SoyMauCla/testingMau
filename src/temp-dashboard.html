@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MDC - Hub de Experiencias</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+  <style>
+    body { background-color: #f0f2f5; }
+    .main-container::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 50vh;
+      background-image: url('img/fondo.jpg' ); background-size: cover; background-position: center; z-index: -1;
+    }
+    .main-container::after {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 50vh;
+      background: linear-gradient(180deg, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0) 50%, #f0f2f5 100%); z-index: -1;
+    }
+    .benefit-card {
+      background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.2); transition: transform 0.3s ease, box-shadow 0.3s ease;
+      position: relative; overflow: hidden;
+    }
+    .benefit-card:hover { transform: translateY(-8px); box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.2); }
+    .card-content { transition: opacity 0.3s ease; }
+    .benefit-card .explore-btn {
+      position: absolute; bottom: 0; left: 0; right: 0; transform: translateY(100%);
+      transition: transform 0.3s ease; opacity: 0;
+    }
+    .benefit-card:hover .explore-btn { transform: translateY(0); opacity: 1; }
+    .text-shadow { text-shadow: 0px 2px 5px rgba(0, 0, 0, 0.5); }
+    .visited-check {
+      position: absolute; top: 8px; right: 8px; background-color: #10b981; color: white;
+      width: 24px; height: 24px; border-radius: 50%; display: none; align-items: center;
+      justify-content: center; box-shadow: 0 2px 5px rgba(0,0,0,0.2); z-index: 10;
+    }
+    .benefit-card.visited .visited-check { display: flex; }
+  </style>
+</head>
+<body class="text-slate-800">
+
+  <div class="flex flex-col lg:flex-row min-h-screen">
+    <!-- Contenido Principal -->
+    <div class="flex-grow main-container relative">
+      <header class="text-center p-8 pt-12">
+        <img src="assets/logos/logo-mdc-principal.png" alt="Mexico Destination Club" class="h-24 mx-auto mb-4"/>
+        <h1 class="text-4xl font-bold text-white text-shadow">Hub de Experiencias</h1>
+        <p class="text-lg text-slate-200 mt-1 text-shadow">Un universo de beneficios a tu alcance.</p>
+      </header>
+
+      <!-- HUB DE BENEFICIOS -->
+      <main class="p-8">
+        <div class="max-w-7xl mx-auto space-y-12">
+          
+          <!-- SECCIÓN: BENEFICIOS EN HOTELES XCARET -->
+          <section class="bg-white/50 backdrop-blur-sm rounded-2xl p-6 shadow-lg">
+            <div class="flex flex-col md:flex-row items-center justify-between mb-6">
+              <h2 class="text-2xl font-bold text-slate-800 mb-4 md:mb-0">Beneficios en Hoteles Xcaret</h2>
+              <div class="flex items-center gap-4 opacity-70">
+                <img src="assets/logos/logo-hotel-mexico.png" alt="Hotel Xcaret México" class="h-10">
+                <img src="assets/logos/logo-hotel-arte.png" alt="Hotel Xcaret Arte" class="h-10">
+                <img src="assets/logos/logo-casa-de-la-playa.png" alt="La Casa de la Playa" class="h-10">
+              </div>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
+              <a href="historia-xcaret.html" data-tool-id="historia-xcaret" class="benefit-card rounded-2xl p-6 flex flex-col items-center justify-center text-center h-48">
+                <div class="visited-check"><span class="material-symbols-outlined text-base">check</span></div>
+                <div class="card-content">
+                  <img src="assets/logos/logo-historia-xcaret.png" alt="Historia Xcaret" class="h-16 mx-auto mb-2">
+                  <h3 class="font-bold text-slate-800">Historia Xcaret</h3>
+                </div>
+                <div class="explore-btn bg-gray-700 text-white font-bold py-3">Iniciar →</div>
+              </a>
+              <a href="/socio-vs-nosocio" data-tool-id="socio-vs-nosocio" class="benefit-card rounded-2xl p-6 flex flex-col items-center justify-center text-center h-48">
+                <div class="visited-check"><span class="material-symbols-outlined text-base">check</span></div>
+                <div class="card-content">
+                  <img src="assets/logos/logo-brazaletes-tags.png" alt="Brazaletes Xcaret" class="h-16 mx-auto mb-2">
+                  <h3 class="font-bold text-slate-800">Socio vs. No Socio</h3>
+                </div>
+                <div class="explore-btn bg-blue-600 text-white font-bold py-3">Calcular →</div>
+              </a>
+              <a href="beneficios-membresia.html" data-tool-id="beneficios-membresia" class="benefit-card rounded-2xl p-6 flex flex-col items-center justify-center text-center h-48">
+                <div class="visited-check"><span class="material-symbols-outlined text-base">check</span></div>
+                <div class="card-content">
+                  <span class="material-symbols-outlined text-5xl text-amber-500">diamond</span>
+                  <h3 class="font-bold text-slate-800 mt-2">Poder del Brazalete</h3>
+                </div>
+                <div class="explore-btn bg-amber-500 text-white font-bold py-3">Comparar →</div>
+              </a>
+              <a href="flyback.html" data-tool-id="flyback" class="benefit-card rounded-2xl p-6 flex flex-col items-center justify-center text-center h-48">
+                <div class="visited-check"><span class="material-symbols-outlined text-base">check</span></div>
+                <div class="card-content">
+                  <img src="assets/logos/logo-flyback.png" alt="FlyBack" class="h-16 mx-auto mb-2">
+                  <h3 class="font-bold text-slate-800">FlyBack</h3>
+                </div>
+                <div class="explore-btn bg-cyan-600 text-white font-bold py-3">Explorar →</div>
+              </a>
+              <a href="xhare.html" data-tool-id="xhare" class="benefit-card rounded-2xl p-6 flex flex-col items-center justify-center text-center h-48">
+                <div class="visited-check"><span class="material-symbols-outlined text-base">check</span></div>
+                <div class="card-content">
+                  <img src="assets/logos/logo-xhare.png" alt="XHARE" class="h-16 mx-auto mb-2">
+                  <h3 class="font-bold text-slate-800">XHARE</h3>
+                </div>
+                <div class="explore-btn bg-rose-500 text-white font-bold py-3">Explorar →</div>
+              </a>
+            </div>
+          </section>
+
+          <!-- SECCIÓN: BENEFICIOS POR EL MUNDO -->
+          <section>
+            <h2 class="text-2xl font-bold text-slate-800 mb-6 text-center">Beneficios por el Mundo</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+              <a href="rci.html" data-tool-id="rci" class="benefit-card rounded-2xl p-6 flex flex-col items-center justify-center text-center h-48">
+                <div class="visited-check"><span class="material-symbols-outlined text-base">check</span></div>
+                <div class="card-content">
+                  <img src="assets/logos/logo-rci.png" alt="RCI" class="h-16 mx-auto mb-2">
+                  <h3 class="font-bold text-slate-800">RCI</h3>
+                </div>
+                <div class="explore-btn bg-red-500 text-white font-bold py-3">Explorar →</div>
+              </a>
+              <a href="signature.html" data-tool-id="signature" class="benefit-card rounded-2xl p-6 flex flex-col items-center justify-center text-center h-48">
+                <div class="visited-check"><span class="material-symbols-outlined text-base">check</span></div>
+                <div class="card-content">
+                  <img src="assets/logos/logo-signature.png" alt="Signature Selections" class="h-16 mx-auto mb-2">
+                  <h3 class="font-bold text-slate-800">Signature Selections</h3>
+                </div>
+                <div class="explore-btn bg-yellow-900 text-white font-bold py-3">Explorar →</div>
+              </a>
+              <a href="prime.html" data-tool-id="prime" class="benefit-card rounded-2xl p-6 flex flex-col items-center justify-center text-center h-48">
+                <div class="visited-check"><span class="material-symbols-outlined text-base">check</span></div>
+                <div class="card-content">
+                  <img src="assets/logos/logo-prime.png" alt="Prime Vacations" class="h-16 mx-auto mb-2">
+                  <h3 class="font-bold text-slate-800">Prime Vacations</h3>
+                </div>
+                <div class="explore-btn bg-purple-600 text-white font-bold py-3">Explorar →</div>
+              </a>
+              <a href="x365.html" data-tool-id="x365" class="benefit-card rounded-2xl p-6 flex flex-col items-center justify-center text-center h-48">
+                <div class="visited-check"><span class="material-symbols-outlined text-base">check</span></div>
+                <div class="card-content">
+                  <img src="assets/logos/logo-xperience365.png" alt="Xperience 365" class="h-16 mx-auto mb-2">
+                  <h3 class="font-bold text-slate-800">Xperience 365</h3>
+                </div>
+                <div class="explore-btn bg-pink-500 text-white font-bold py-3">Explorar →</div>
+              </a>
+            </div>
+          </section>
+
+          <!-- SECCIÓN: HERRAMIENTAS DE PROYECCIÓN Y DESCUBRIMIENTO -->
+          <section class="pt-6">
+            <h2 class="text-2xl font-bold text-slate-800 mb-6 text-center">Herramientas de Proyección y Descubrimiento</h2>
+            <!-- CUADRÍCULA ACTUALIZADA PARA 5 ELEMENTOS -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 max-w-7xl mx-auto">
+              <a href="survey.html" data-tool-id="survey" class="lg:col-span-1 flex items-center gap-4 p-6 rounded-2xl bg-white shadow-lg hover:shadow-xl transition-shadow text-left relative benefit-card">
+                <div class="visited-check"><span class="material-symbols-outlined text-base">check</span></div>
+                <span class="material-symbols-outlined text-5xl text-cyan-600">ballot</span>
+                <div>
+                  <h3 class="font-bold text-lg">Survey de Perfil</h3>
+                  <p class="text-sm text-slate-600">Captura de datos del cliente.</p>
+                </div>
+              </a>
+              <a href="mapa-xcaret.html" data-tool-id="mapa-xcaret" class="lg:col-span-1 flex items-center gap-4 p-6 rounded-2xl bg-white shadow-lg hover:shadow-xl transition-shadow text-left relative benefit-card">
+                <div class="visited-check"><span class="material-symbols-outlined text-base">check</span></div>
+                <span class="material-symbols-outlined text-5xl text-emerald-600">map</span>
+                <div>
+                  <h3 class="font-bold text-lg">Mapa Interactivo</h3>
+                  <p class="text-sm text-slate-600">Explora Hoteles Xcaret.</p>
+                </div>
+              </a>
+              <a href="dashboard-unificado.html" data-tool-id="dashboard-unificado" class="lg:col-span-1 flex items-center gap-4 p-6 rounded-2xl bg-white shadow-lg hover:shadow-xl transition-shadow text-left relative benefit-card">
+                <div class="visited-check"><span class="material-symbols-outlined text-base">check</span></div>
+                <span class="material-symbols-outlined text-5xl text-purple-600">dashboard</span>
+                <div>
+                  <h3 class="font-bold text-lg">Dashboard Unificado</h3>
+                  <p class="text-sm text-slate-600">Vista rápida de beneficios.</p>
+                </div>
+              </a>
+              <a href="/proyeccion-vacacional" data-tool-id="proyeccion-vacacional" class="lg:col-span-1 flex items-center gap-4 p-6 rounded-2xl bg-slate-800 text-white shadow-lg hover:shadow-xl transition-shadow text-left relative benefit-card">
+                <div class="visited-check"><span class="material-symbols-outlined text-base">check</span></div>
+                <span class="material-symbols-outlined text-5xl text-amber-400">calculate</span>
+                <div>
+                  <h3 class="font-bold text-lg">Uso, Gusto y Valor</h3>
+                  <p class="text-sm text-slate-300">Proyección vacacional final.</p>
+                </div>
+              </a>
+              <a href="encuesta-final.html" id="finish-presentation-btn" data-tool-id="encuesta-final" class="lg:col-span-1 flex items-center gap-4 p-6 rounded-2xl bg-red-600 text-white shadow-lg hover:shadow-xl transition-shadow text-left relative benefit-card">
+                <div class="visited-check"><span class="material-symbols-outlined text-base">check</span></div>
+                <span class="material-symbols-outlined text-5xl text-white">flag</span>
+                <div>
+                  <h3 class="font-bold text-lg">Finalizar Presentación</h3>
+                  <p class="text-sm text-red-200">Limpiar y cerrar sesión.</p>
+                </div>
+              </a>
+            </div>
+          </section>
+
+        </div>
+      </main>
+    </div>
+
+    <!-- Panel Lateral Fijo: Resumen de Propuesta -->
+    <aside id="summary-panel" class="w-full lg:w-96 bg-white border-t lg:border-t-0 lg:border-l p-6 flex-shrink-0 transition-transform duration-300 ease-in-out fixed lg:sticky bottom-0 lg:top-0 h-[80vh] lg:h-screen z-40 hidden">
+      <div class="relative h-full">
+        <button id="toggle-summary-btn" class="absolute -top-4 -left-12 bg-white p-2 rounded-full shadow-lg z-50 flex items-center justify-center">
+          <span class="material-symbols-outlined">panel_close</span>
+        </button>
+        <h3 class="text-xl font-bold mb-4">Resumen de la Propuesta</h3>
+        <div id="proposal-summary" class="space-y-3 text-sm h-[calc(100%-120px)] overflow-y-auto pb-4"></div>
+        <div class="absolute bottom-0 left-0 right-0 pt-4 border-t bg-white">
+          <div id="proposal-total" class="text-right font-bold text-lg mb-4"></div>
+          <button id="clear-proposal-btn" class="w-full bg-slate-200 text-slate-700 font-semibold py-2 rounded-lg hover:bg-slate-300">Limpiar Propuesta</button>
+        </div>
+      </div>
+    </aside>
+    
+    <button id="show-summary-fab" class="fixed bottom-6 right-6 bg-blue-600 text-white rounded-full p-4 shadow-lg z-30 flex items-center justify-center">
+        <span class="material-symbols-outlined">receipt_long</span>
+    </button>
+
+  </div>
+
+  <script>
+    const $ = (sel) => document.querySelector(sel);
+    const $$ = (sel) => document.querySelectorAll(sel);
+
+    const proposalSummaryEl = $('#proposal-summary');
+    const proposalTotalEl = $('#proposal-total');
+    const clearProposalBtn = $('#clear-proposal-btn');
+    const formatCurrency = (num) => '$' + num.toLocaleString('en-US') + ' USD';
+
+    function renderProposal() {
+        const proposal = JSON.parse(localStorage.getItem('proposal')) || [];
+        proposalSummaryEl.innerHTML = '';
+        let totalAhorro = 0;
+
+        if (proposal.length === 0) {
+            proposalSummaryEl.innerHTML = '<p class="text-slate-500">Añade beneficios desde cada herramienta para construir la propuesta.</p>';
+            proposalTotalEl.innerHTML = '';
+            return;
+        }
+
+        proposal.forEach(item => {
+            const itemEl = document.createElement('div');
+            itemEl.className = 'bg-slate-100 p-3 rounded-lg';
+            
+            // LÓGICA MEJORADA: Mostrar "Beneficio Incluido" si el ahorro es 0
+            let valueDisplay = '';
+            if (item.ahorro && item.ahorro > 0) {
+                valueDisplay = `<div class="text-right font-semibold text-green-600">Ahorro: ${formatCurrency(item.ahorro)}</div>`;
+                totalAhorro += item.ahorro;
+            } else {
+                valueDisplay = `<div class="text-right font-semibold text-blue-600">Beneficio Incluido</div>`;
+            }
+
+            itemEl.innerHTML = `
+                <div class="flex justify-between items-center">
+                    <span class="font-bold">${item.producto}</span>
+                    <span class="text-xs text-slate-500">${item.detalle}</span>
+                </div>
+                ${valueDisplay}
+            `;
+            proposalSummaryEl.appendChild(itemEl);
+        });
+
+        if (totalAhorro > 0) {
+            proposalTotalEl.innerHTML = `
+                <span class="text-slate-500">Ahorro Total Calculado:</span>
+                <span class="text-green-700">${formatCurrency(totalAhorro)}</span>
+            `;
+        } else {
+            proposalTotalEl.innerHTML = '';
+        }
+    }
+
+    const visitedToolsKey = 'visitedTools';
+
+    function markVisitedTools() {
+        const visited = JSON.parse(localStorage.getItem(visitedToolsKey)) || [];
+        $$('[data-tool-id]').forEach(card => {
+            const toolId = card.dataset.toolId;
+            if (visited.includes(toolId)) {
+                card.classList.add('visited');
+            } else {
+                card.classList.remove('visited');
+            }
+        });
+    }
+
+    function addVisitedTool(toolId) {
+        let visited = JSON.parse(localStorage.getItem(visitedToolsKey)) || [];
+        if (!visited.includes(toolId)) {
+            visited.push(toolId);
+            localStorage.setItem(visitedToolsKey, JSON.stringify(visited));
+        }
+    }
+    
+    function clearAllData() {
+        localStorage.removeItem('proposal');
+        localStorage.removeItem(visitedToolsKey);
+        // Aquí también podrías borrar los datos del 'survey' si los guardas en localStorage
+        // localStorage.removeItem('surveyData'); 
+        renderProposal();
+        markVisitedTools();
+    }
+
+    const summaryPanel = $('#summary-panel');
+    const toggleSummaryBtn = $('#toggle-summary-btn');
+    const showSummaryFab = $('#show-summary-fab');
+
+    function showPanel() {
+        summaryPanel.classList.remove('hidden');
+        showSummaryFab.classList.add('hidden');
+    }
+
+    function hidePanel() {
+        summaryPanel.classList.add('hidden');
+        showSummaryFab.classList.remove('hidden');
+    }
+
+    toggleSummaryBtn.addEventListener('click', hidePanel);
+    showSummaryFab.addEventListener('click', showPanel);
+    clearProposalBtn.addEventListener('click', clearAllData);
+
+    // LÓGICA DEL BOTÓN FINALIZAR
+    $('#finish-presentation-btn').addEventListener('click', (e) => {
+        // Prevenimos la navegación inmediata para poder limpiar primero
+        e.preventDefault(); 
+        
+        // Limpiamos todos los datos de la sesión actual
+        clearAllData();
+        
+        // Redirigimos a la encuesta final
+        window.location.href = e.currentTarget.href;
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+        renderProposal();
+        markVisitedTools();
+
+        $$('[data-tool-id]').forEach(card => {
+            card.addEventListener('click', (e) => {
+                // Solo marcamos como visitado, no interferimos con el botón de finalizar
+                if (e.currentTarget.id !== 'finish-presentation-btn') {
+                    addVisitedTool(card.dataset.toolId);
+                }
+            });
+        });
+
+        hidePanel();
+    });
+
+    window.addEventListener('storage', () => {
+        renderProposal();
+        markVisitedTools();
+    });
+  </script>
+
+</body>
+</html>

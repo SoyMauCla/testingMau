@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0077c8" />
+  <title>FlyBack — Tu viaje te devuelve dinero</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+  <style>
+    .route { display:none; }
+    .route.active { display:block; }
+    a, button { transition: all 0.2s ease-in-out; }
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 48; }
+    .nav-button {
+        transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+    .nav-button.hidden {
+        opacity: 0;
+        transform: translateY(20px  );
+        pointer-events: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-white text-neutral-900">
+  
+  <main class="pb-24">
+    <!-- DIAPOSITIVA 1: BENEFICIO -->
+    <section id="home" class="route active">
+      <div class="bg-white">
+        <div class="mx-auto max-w-4xl px-4 py-20 text-center sm:py-24 lg:px-8 relative">
+          <!-- BOTÓN DE REGRESO 1 -->
+          <a href="index.html" class="absolute top-6 left-6 flex items-center gap-1 text-sm font-semibold text-slate-500 hover:text-slate-800 transition-colors">
+            <span class="material-symbols-outlined">arrow_back</span>
+            Volver al Dashboard
+          </a>
+
+          <img src="img/flyback-logo.png" alt="FlyBack Logo" class="mx-auto h-24 w-auto sm:h-32" />
+          <h1 class="mt-8 text-3xl font-bold tracking-tight text-neutral-900 sm:text-4xl">
+            Recibe <span class="text-cyan-600">$500 USD</span> por volar a Cancún o Tulum.
+          </h1>
+          <p class="mt-4 max-w-2xl mx-auto text-base text-neutral-600 sm:text-lg">
+            No son cupones, es una **transferencia bancaria a tu cuenta registrada**, una vez al año.
+          </p>
+          <div class="mt-10">
+            <a href="#/impacto" class="rounded-full bg-cyan-600 px-8 py-3 font-semibold text-white shadow-lg hover:bg-cyan-700 transform hover:scale-105">
+              Mira tu impacto
+            </a>
+          </div>
+          <p class="mt-12 text-xs text-neutral-500">*Se requiere una cuota única de activación de $1,353.72 USD por certificado.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIAPOSITIVA 2: IMPACTO -->
+    <section id="impacto" class="route">
+      <div class="relative bg-neutral-100 overflow-hidden py-20">
+        <div class="mx-auto max-w-7xl px-4">
+          <div class="text-center">
+            <h2 class="text-3xl font-bold tracking-tight text-neutral-900 sm:text-4xl">Tu beneficio se traduce en experiencias.</h2>
+            <div class="mt-6 max-w-3xl mx-auto">
+              <div class="inline-flex items-center gap-3 bg-gradient-to-r from-green-50 via-emerald-50 to-green-50 px-8 py-4 rounded-2xl shadow-lg border-2 border-green-200">
+                <span class="text-5xl">💰</span>
+                <div class="text-left">
+                  <p class="text-4xl font-black text-green-600 leading-tight">$500 USD al año</p>
+                  <p class="text-sm font-semibold text-green-700">por los próximos 10 años</p>
+                </div>
+                <span class="text-5xl">✨</span>
+              </div>
+              <p class="mt-4 text-base text-neutral-600 italic">Tus experiencias se sienten aún mejor cuando el dinero regresa a tu bolsillo.</p>
+            </div>
+          </div>
+          
+          <div class="mt-12 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+            <div class="grid grid-cols-2 gap-4">
+                <img src="img/flyback-impacto-1.jpg" alt="Vista cenital de un cenote" class="col-span-2 aspect-[16/9] w-full object-cover rounded-2xl shadow-lg transform hover:scale-105 transition-transform duration-300">
+                <img src="img/flyback-impacto-2.jpg" alt="Pareja en una cueva" class="aspect-square w-full object-cover rounded-2xl shadow-lg transform hover:scale-105 transition-transform duration-300">
+                <img src="img/flyback-impacto-3.jpg" alt="Familia en una piscina natural" class="aspect-square w-full object-cover rounded-2xl shadow-lg transform hover:scale-105 transition-transform duration-300">
+            </div>
+            <div class="text-center lg:text-left">
+                <div class="inline-block bg-white p-8 rounded-2xl shadow-xl">
+                    <p class="text-base font-semibold text-cyan-800">CADA AÑO RECIBES</p>
+                    <p class="my-2 text-7xl font-extrabold text-cyan-600">$500</p>
+                    <p class="text-base text-neutral-600">Para esa cena especial, un tour extra o simplemente para ahorrar.</p>
+                </div>
+                <div class="mt-8 inline-block">
+                    <p class="text-base font-semibold text-neutral-500">GRAN TOTAL EN 10 AÑOS</p>
+                    <p class="my-2 text-7xl font-extrabold text-neutral-800">$5,000</p>
+                    <p class="text-base text-neutral-600">Es el dinero que vuelve a tu bolsillo para que sigas viajando.</p>
+                </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIAPOSITIVA 3: CÓMO FUNCIONA Y REGLAS -->
+    <section id="reglas" class="route">
+        <div class="flex flex-col lg:flex-row min-h-[85vh] relative">
+            <!-- BOTÓN DE REGRESO 2 -->
+            <a href="index.html" class="absolute top-6 left-6 z-10 flex items-center gap-1 text-sm font-semibold bg-white/50 backdrop-blur-sm py-2 px-3 rounded-full text-slate-700 hover:text-slate-900 hover:bg-white transition-all">
+              <span class="material-symbols-outlined">arrow_back</span>
+              Volver al Dashboard
+            </a>
+
+            <div class="w-full lg:w-1/2 bg-cover bg-center min-h-[40vh] lg:min-h-0" style="background-image: url('img/flyback-reglas.jpg');">
+            </div>
+            <div class="w-full lg:w-1/2 bg-white flex items-center">
+                <div class="p-8 lg:p-12">
+                    <h2 class="mb-8 text-3xl font-bold text-neutral-900">Cómo Funciona y Reglas Claras</h2>
+                    <div class="mb-10">
+                        <h3 class="font-semibold text-lg text-cyan-600 mb-4">Sigue estos 3 pasos:</h3>
+                        <ol class="space-y-4">
+                            <li class="flex items-start gap-3"><span class="flex h-6 w-6 flex-none items-center justify-center rounded-full bg-cyan-500 text-white font-bold text-sm">1</span><p class="text-sm text-neutral-700"><strong>Activa y Viaja:</strong> Vuela a Cancún (CUN) o Tulum (TQO) y hospédate al menos 2 noches en Hoteles Xcaret.</p></li>
+                            <li class="flex items-start gap-3"><span class="flex h-6 w-6 flex-none items-center justify-center rounded-full bg-cyan-500 text-white font-bold text-sm">2</span><p class="text-sm text-neutral-700"><strong>Envía tus Pases de Abordar:</strong> Junto con la confirmación de tu estancia en el hotel.</p></li>
+                            <li class="flex items-start gap-3"><span class="flex h-6 w-6 flex-none items-center justify-center rounded-full bg-cyan-500 text-white font-bold text-sm">3</span><p class="text-sm text-neutral-700"><strong>Recibe tu Dinero:</strong> Obtén una transferencia de $500 USD a tu cuenta bancaria registrada.</p></li>
+                        </ol>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-lg text-neutral-800 mb-4">A tomar en cuenta:</h3>
+                        <ul class="space-y-2 text-xs text-neutral-600">
+                            <li class="flex items-start gap-2"><span class="material-symbols-outlined text-base text-cyan-500 mt-0.5">check_circle</span><span>Beneficio de $500 USD por certificado, una vez al año, durante 10 años.</span></li>
+                            <li class="flex items-start gap-2"><span class="material-symbols-outlined text-base text-cyan-500 mt-0.5">check_circle</span><span>El reembolso es una transferencia bancaria, no es crédito de viaje ni cupón.</span></li>
+                        </ul>
+                    </div>
+                    <div class="mt-10">
+                        <button id="add-to-proposal-btn" class="w-full block text-center rounded-full bg-cyan-600 px-8 py-3 font-semibold text-white shadow-lg hover:bg-cyan-700 transform hover:scale-105">
+                          Añadir a la Propuesta
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+  </main>
+
+  <!-- NAVEGACIÓN FIJA INFERIOR -->
+  <div id="slide-nav" class="fixed bottom-0 left-0 right-0 z-30">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between py-4">
+            <button id="prev-slide" class="nav-button flex items-center gap-2 rounded-full bg-white/80 backdrop-blur-lg px-4 py-2 shadow-lg ring-1 ring-black/10 hover:bg-white">
+                <span class="material-symbols-outlined">arrow_back</span>
+                <span class="hidden sm:inline">Anterior</span>
+            </button>
+            <button id="next-slide" class="nav-button flex items-center gap-2 rounded-full bg-white/80 backdrop-blur-lg px-4 py-2 shadow-lg ring-1 ring-black/10 hover:bg-white">
+                <span class="hidden sm:inline">Siguiente</span>
+                <span class="material-symbols-outlined">arrow_forward</span>
+            </button>
+        </div>
+    </div>
+  </div>
+
+  <footer class="border-t">
+    <div class="mx-auto max-w-7xl px-4 py-4 text-center text-xs text-neutral-500">© <span id="y"></span> Mexico Destination Club — FlyBack</div>
+  </footer>
+
+  <script>
+    const $ = (sel) => document.querySelector(sel);
+    const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+
+    const routes = ["#/", "#/impacto", "#/reglas"];
+    let currentRouteIndex = 0;
+
+    function navigateTo(index) {
+        if (index < 0 || index >= routes.length) return;
+        currentRouteIndex = index;
+        location.hash = routes[currentRouteIndex];
+    }
+
+    function updateNavButtons() {
+        const hash = location.hash || "#/";
+        currentRouteIndex = routes.indexOf(hash);
+        $('#prev-slide').classList.toggle('hidden', currentRouteIndex <= 0);
+        $('#next-slide').classList.toggle('hidden', currentRouteIndex >= routes.length - 1);
+    }
+
+    function render() {
+      $('#y').textContent = new Date().getFullYear();
+      const hash = location.hash || "#/";
+      $$('.route').forEach(s => s.classList.remove('active'));
+      const idMap = {"#/":"home", "#/impacto":"impacto", "#/reglas":"reglas"};
+      const id = idMap[hash];
+      if(id) {
+        $('#'+id).classList.add('active');
+        window.scrollTo(0, 0);
+      }
+      updateNavButtons();
+    }
+
+    const addToProposalBtn = $('#add-to-proposal-btn');
+    addToProposalBtn.addEventListener('click', () => {
+        let proposal = JSON.parse(localStorage.getItem('proposal')) || [];
+        
+        const flybackItem = {
+            id: 'flyback_' + Date.now(),
+            producto: 'FlyBack',
+            detalle: '$5,000 USD en 10 años',
+            ahorro: 5000
+        };
+
+        if (!proposal.some(item => item.producto === 'FlyBack')) {
+            proposal.push(flybackItem);
+            localStorage.setItem('proposal', JSON.stringify(proposal));
+        }
+
+        addToProposalBtn.textContent = '¡Añadido!';
+        addToProposalBtn.classList.remove('bg-cyan-600');
+        addToProposalBtn.classList.add('bg-green-500');
+        setTimeout(() => {
+            addToProposalBtn.textContent = 'Añadir a la Propuesta';
+            addToProposalBtn.classList.remove('bg-green-500');
+            addToProposalBtn.classList.add('bg-cyan-600');
+        }, 2000);
+    });
+
+    window.addEventListener('hashchange', render);
+    document.addEventListener('DOMContentLoaded', () => {
+      $('#prev-slide').addEventListener('click', () => navigateTo(currentRouteIndex - 1));
+      $('#next-slide').addEventListener('click', () => navigateTo(currentRouteIndex + 1));
+      render();
+    });
+  </script>
+</body>
+</html>

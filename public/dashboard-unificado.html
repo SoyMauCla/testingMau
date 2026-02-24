@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard de Beneficios Integrado</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .card { transition: all 0.3s ease-in-out; }
+        .view { display: none; }
+        .view.active { display: block; animation: fadeIn 0.5s; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .rci-calculator { transition: max-height 0.5s ease, opacity 0.3s ease; max-height: 0px; opacity: 0; overflow: hidden; }
+        .rci-calculator.visible { max-height: 500px; opacity: 1; }
+
+        .park-toggle { appearance: none; border: 1px solid #E2E8F0; background: #fff; border-radius: 10px; padding: 8px 12px; font-weight: 600; display: flex; justify-content: space-between; align-items: center; width: 100%; cursor: pointer; margin-bottom: 6px; }
+        .park-toggle[aria-pressed="true"] { border-color: #10b981; box-shadow: 0 0 0 3px rgba(16,185,129,.18  ); }
+        .park-toggle .badge { font-weight: 700; color: #0b2a63; background: #EEF2FF; border: 1px solid #DDE3FF; border-radius: 999px; padding: 2px 8px; font-size: 12px; }
+    </style>
+</head>
+<body class="bg-slate-100 p-4 sm:p-6 lg:p-8">
+
+    <main class="w-full max-w-screen-2xl mx-auto bg-white p-6 rounded-3xl shadow-2xl ring-1 ring-black/10 relative">
+        
+        <a href="index.html" class="absolute top-4 left-4 flex items-center gap-1 text-sm font-semibold text-slate-500 hover:text-slate-800 z-10">
+            <i class="fas fa-arrow-left"></i> Volver al Dashboard
+        </a>
+
+        <h1 class="text-center text-3xl font-bold text-gray-800 pt-8 mb-8">Dashboard de Beneficios Exclusivos</h1>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+            <!-- ====================================================== -->
+            <!-- COLUMNA 1: XCARET (MODIFICADA)                         -->
+            <!-- ====================================================== -->
+            <div class="card bg-slate-50 border rounded-2xl p-5 flex flex-col">
+                <img src="img/xcaret-logo.png" alt="Logo Xcaret" class="h-16 w-auto mx-auto mb-4">
+                
+                <div id="xcaret-view-1" class="view active">
+                    <h3 class="font-bold text-xl text-center text-gray-800 mb-4">Ahorro en Estancia</h3>
+                    <div class="grid grid-cols-2 gap-3 mb-3">
+                        <!-- CAMPOS DE PRECIO VACÍOS POR DEFECTO -->
+                        <div><label class="text-xs font-semibold">Precio Huésped/noche</label><input type="number" id="precioHuesped" class="w-full p-2 border rounded-md mt-1 text-sm" placeholder="Ej: 350"></div>
+                        <div><label class="text-xs font-semibold">Precio Miembro/noche</label><input type="number" id="precioSocio" class="w-full p-2 border rounded-md mt-1 text-sm" placeholder="Ej: 180"></div>
+                    </div>
+                    <!-- VALORES POR DEFECTO DE NOCHES Y PERSONAS AJUSTADOS -->
+                    <div class="mb-3"><label class="text-xs font-semibold">Noches: <span id="labelNoches" class="font-bold">4</span></label><input type="range" id="noches" class="w-full" min="1" max="14" value="4"></div>
+                    <div class="mb-3"><label class="text-xs font-semibold">Personas: <span id="labelPersonas" class="font-bold">2</span></label><input type="range" id="personas" class="w-full" min="1" max="8" value="2"></div>
+                    <div class="grid grid-cols-2 gap-3 text-center mb-4">
+                        <div class="bg-white p-2 rounded-lg border"><p class="text-xs font-semibold text-gray-500">Total Huésped</p><p id="totalHuesped" class="text-lg font-bold text-red-500">$0</p></div>
+                        <div class="bg-white p-2 rounded-lg border"><p class="text-xs font-semibold text-gray-500">Total Miembro</p><p id="totalSocio" class="text-lg font-bold text-green-600">$0</p></div>
+                    </div>
+                    <button onclick="switchView('xcaret', 2)" class="w-full bg-blue-600 text-white font-semibold py-2 rounded-lg hover:bg-blue-700">Calcular Beneficio All-Fun Inclusive® <i class="fas fa-arrow-right ml-2"></i></button>
+                </div>
+
+                <div id="xcaret-view-2" class="view">
+                    <h3 class="font-bold text-xl text-center text-gray-800 mb-4">Beneficio All-Fun Inclusive®</h3>
+                    <p class="text-xs text-center text-gray-600 mb-3">Selecciona los parques y tours que visitarías. Su costo se restará de tu tarifa de miembro.</p>
+                    <div id="parks-list" class="max-h-48 overflow-y-auto pr-2 mb-3"></div>
+                    <div class="bg-white p-3 rounded-lg border">
+                        <div class="flex justify-between items-center text-sm"><span class="text-gray-600">Tarifa Miembro (Estancia):</span><strong id="afi-socio-total">$0</strong></div>
+                        <div class="flex justify-between items-center text-sm"><span class="text-gray-600">- Ahorro en Parques/Tours:</span><strong id="afi-parks-total" class="text-red-500">-$0</strong></div>
+                        <hr class="my-2">
+                        <div class="flex justify-between items-center font-bold"><span class="text-gray-800">Neto a Pagar:</span><strong id="afi-neto" class="text-green-600 text-xl">$0</strong></div>
+                    </div>
+                    <button onclick="switchView('xcaret', 1)" class="w-full mt-4 text-blue-600 font-semibold py-2 rounded-lg hover:bg-blue-100"><i class="fas fa-arrow-left mr-2"></i> Volver a Estancia</button>
+                </div>
+                
+                <div class="mt-auto pt-4">
+                    <button id="add-to-proposal-btn-xcaret" class="w-full bg-gray-800 text-white font-bold py-3 rounded-lg hover:bg-black">Añadir a la Propuesta</button>
+                </div>
+            </div>
+
+            <!-- ====================================================== -->
+            <!-- COLUMNA 2: XPERIENCES 365                            -->
+            <!-- ====================================================== -->
+            <div class="card rounded-2xl p-5 flex flex-col text-center overflow-hidden relative bg-cover bg-center" style="background-image: url('img/x365-background.jpg');">
+                <div class="absolute inset-0 bg-black/60 backdrop-blur-sm"></div>
+                <div class="relative z-10 flex flex-col flex-grow h-full">
+                    <img src="img/x365-logo.png" alt="Logo Xperiences 365" class="h-20 w-auto mx-auto mb-4 brightness-0 invert">
+                    <h3 class="font-bold text-xl text-white">Tu Mundo de Viajes en un Solo Lugar</h3>
+                    <p class="text-white/80 text-sm my-4">Accede a una plataforma exclusiva con ahorros de hasta un <strong class="text-fuchsia-400 font-bold">80% en más de 1 millón de opciones de viaje</strong>.</p>
+                    
+                    <div id="x365-plans-container" class="my-4 space-y-2"></div>
+
+                    <div class="grid grid-cols-2 gap-3 text-sm font-semibold mt-auto">
+                        <span class="bg-white/20 text-white p-2 rounded-lg border border-white/30 flex items-center justify-center gap-2"><i class="fas fa-hotel text-fuchsia-300"></i>Hoteles</span>
+                        <span class="bg-white/20 text-white p-2 rounded-lg border border-white/30 flex items-center justify-center gap-2"><i class="fas fa-ship text-fuchsia-300"></i>Cruceros</span>
+                        <span class="bg-white/20 text-white p-2 rounded-lg border border-white/30 flex items-center justify-center gap-2"><i class="fas fa-car text-fuchsia-300"></i>Autos</span>
+                        <span class="bg-white/20 text-white p-2 rounded-lg border border-white/30 flex items-center justify-center gap-2"><i class="fas fa-plane text-fuchsia-300"></i>Vuelos</span>
+                    </div>
+                    <div class="mt-auto pt-4">
+                        <a href="x365.html" target="_blank" class="block w-full text-center bg-fuchsia-600 text-white font-semibold py-2 rounded-lg hover:bg-fuchsia-700 mb-3">Ver Presentación Personalizada</a>
+                        <button id="add-to-proposal-btn-x365" class="w-full bg-white/90 text-gray-800 font-bold py-3 rounded-lg hover:bg-white">Añadir Beneficio a la Propuesta</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ====================================================== -->
+            <!-- COLUMNA 3: RCI (MODIFICADA)                          -->
+            <!-- ====================================================== -->
+            <div class="card bg-slate-50 border rounded-2xl p-5 flex flex-col text-center">
+                <img src="img/rci-logo.png" alt="Logo RCI" class="h-16 w-auto mx-auto mb-4">
+                <h3 class="font-bold text-xl text-gray-800">Tu Semana Garantizada en el Mundo</h3>
+                <p class="text-gray-600 text-sm my-2">Vacaciona en más de <strong class="text-red-600">4,300 resorts afiliados</strong>.</p>
+                
+                <div class="space-y-3 my-4">
+                    <div>
+                        <p class="text-xs font-semibold text-gray-500">PRECIO PÚBLICO PROMEDIO</p>
+                        <p class="text-lg font-bold text-gray-800 line-through">$4,000 USD</p>
+                    </div>
+                    <div class="bg-red-100 p-3 rounded-lg">
+                        <p class="text-xs font-semibold text-red-800">TU PRECIO FIJO DE SOCIO</p>
+                        <p class="text-3xl font-extrabold text-red-600">$818 <span class="text-base font-semibold">USD</span></p>
+                        <p class="text-xs font-semibold text-red-700 mt-1">Por semana, para 2-8 personas</p>
+                    </div>
+                </div>
+                <p class="text-sm text-gray-700 font-semibold flex-grow"><i class="fas fa-shield-alt text-green-600 mr-2"></i>Protegiendo tu poder vacacional contra la inflación.</p>
+
+                <div class="bg-white p-3 rounded-lg border mt-4">
+                    <button id="show-rci-calculator-btn" class="w-full font-semibold text-gray-700 flex items-center justify-center">
+                        <i class="fas fa-calculator mr-2"></i> Calcular Ahorro Acumulado <i class="fas fa-chevron-down ml-auto transition-transform"></i>
+                    </button>
+                    <div id="rci-calculator" class="rci-calculator">
+                        <label class="block text-xs font-semibold text-neutral-800 mt-3">Semanas a utilizar:</label>
+                        <div class="flex items-center gap-2 mt-1">
+                            <input id="semanas-slider" type="range" min="1" max="10" value="1" class="w-full">
+                            <span id="semanas-valor" class="text-base font-bold text-red-500 w-8">1</span>
+                        </div>
+                        <!-- TEXTO EXPLICATIVO DINÁMICO -->
+                        <p id="rci-explanation" class="text-xs text-neutral-600 mt-3 bg-gray-100 p-2 rounded-md"></p>
+                        <p class="text-xs text-neutral-500 mt-2">Ahorro total vs. Precio Público</p>
+                        <p id="out-ahorro" class="text-2xl font-bold text-red-600">$3,182 USD</p>
+                    </div>
+                </div>
+
+                <div class="mt-auto pt-4">
+                    <a href="https://www.rci.com/pre-rci/mx/es" target="_blank" class="block w-full text-center bg-red-600 text-white font-semibold py-2 rounded-lg hover:bg-red-700 mb-3">Ver Destinos</a>
+                    <button id="add-to-proposal-btn-rci" class="w-full bg-gray-800 text-white font-bold py-3 rounded-lg hover:bg-black">Añadir Ahorro a la Propuesta</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // --- UTILIDADES Y ESTADO GLOBAL ---
+        const $ = (sel  ) => document.querySelector(sel);
+        const $$ = (sel) => document.querySelectorAll(sel);
+        const fmt = (amount) => new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',minimumFractionDigits:0,maximumFractionDigits:0}).format(amount);
+        
+        const state = {
+            xcaret: { ahorroEstancia: 0, ahorroAFI: 0, detalle: '' },
+            rci: { ahorro: 0, semanas: 1 }
+        };
+
+        function switchView(module, viewIndex) {
+            $$(`[id^="${module}-view-"]`).forEach(v => v.classList.remove('active'));
+            $(`#${module}-view-${viewIndex}`).classList.add('active');
+        }
+
+        function handleAddToProposalFeedback(btn) {
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-check-circle mr-2"></i> ¡Añadido!';
+            btn.disabled = true;
+            btn.classList.add('bg-green-500', 'text-white');
+            btn.classList.remove('bg-white/90', 'text-gray-800', 'bg-gray-800');
+            setTimeout(() => {
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+                btn.classList.remove('bg-green-500', 'text-white');
+                if (btn.id === 'add-to-proposal-btn-x365') {
+                    btn.classList.add('bg-white/90', 'text-gray-800');
+                } else {
+                    btn.classList.add('bg-gray-800', 'text-white');
+                }
+            }, 2000);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // =================================
+            // LÓGICA COLUMNA 1: XCARET
+            // =================================
+            const xcaretInputs = ['#precioHuesped', '#precioSocio', '#noches', '#personas'];
+            const parksData = [
+                { id:'xcaret', name:'Xcaret Park', price:210 }, { id:'xelha', name:'Xel-Há Park', price:165 },
+                { id:'xplor', name:'Xplor Park', price:195 }, { id:'xplor_f', name:'Xplor Fuego', price:165 },
+                { id:'xenses', name:'Xenses', price:115 }, { id:'xoximilco', name:'Xoximilco', price:145 },
+            ];
+            let selectedParks = new Set();
+
+            function renderParks() {
+                const container = $('#parks-list');
+                container.innerHTML = '';
+                parksData.forEach(park => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'park-toggle';
+                    btn.dataset.id = park.id;
+                    btn.dataset.price = park.price;
+                    btn.setAttribute('aria-pressed', 'false');
+                    btn.innerHTML = `<span>${park.name}</span><span class="badge">${fmt(park.price)}</span>`;
+                    btn.addEventListener('click', () => {
+                        const isPressed = btn.getAttribute('aria-pressed') === 'true';
+                        btn.setAttribute('aria-pressed', !isPressed);
+                        if (isPressed) selectedParks.delete(park.id);
+                        else selectedParks.add(park.id);
+                        updateXcaretCalculations();
+                    });
+                    container.appendChild(btn);
+                });
+            }
+
+            function updateXcaretCalculations() {
+                const ph = parseFloat($('#precioHuesped').value) || 0;
+                const ps = parseFloat($('#precioSocio').value) || 0;
+                const n = parseInt($('#noches').value) || 1;
+                const p = parseInt($('#personas').value) || 1;
+                
+                $('#labelNoches').textContent = n;
+                $('#labelPersonas').textContent = p;
+
+                const totalH = ph * n * p;
+                const totalS = ps * n * p;
+                state.xcaret.ahorroEstancia = totalH - totalS;
+                state.xcaret.detalle = `${n} noches, ${p} personas`;
+
+                $('#totalHuesped').textContent = fmt(totalH);
+                $('#totalSocio').textContent = fmt(totalS);
+
+                const parksTotal = Array.from(selectedParks).reduce((total, id) => {
+                    const park = parksData.find(pk => pk.id === id);
+                    return total + (park ? park.price : 0);
+                }, 0) * p;
+                
+                state.xcaret.ahorroAFI = parksTotal;
+                const neto = totalS - parksTotal;
+
+                $('#afi-socio-total').textContent = fmt(totalS);
+                $('#afi-parks-total').textContent = `-${fmt(parksTotal)}`;
+                $('#afi-neto').textContent = fmt(neto);
+            }
+
+            xcaretInputs.forEach(sel => $(sel).addEventListener('input', updateXcaretCalculations));
+            $('#add-to-proposal-btn-xcaret').addEventListener('click', (e) => {
+                let proposal = JSON.parse(localStorage.getItem('proposal')) || [];
+                proposal = proposal.filter(item => item.id !== 'xcaret_beneficio');
+                proposal.push({
+                    id: 'xcaret_beneficio',
+                    producto: 'Beneficio Xcaret',
+                    detalle: state.xcaret.detalle,
+                    ahorro: state.xcaret.ahorroEstancia + state.xcaret.ahorroAFI
+                });
+                localStorage.setItem('proposal', JSON.stringify(proposal));
+                handleAddToProposalFeedback(e.target);
+            });
+            
+            // =================================
+            // LÓGICA COLUMNA 2: XPERIENCES 365
+            // =================================
+            function personalizeX365() {
+                const savedState = localStorage.getItem("mdc_survey_state");
+                if (!savedState) return;
+
+                const clientData = JSON.parse(savedState);
+                const plans = (clientData.plans || []).map(p => p.destino).filter(d => d);
+                
+                const container = $('#x365-plans-container');
+                if (plans.length > 0) {
+                    const plansToShow = plans.slice(0, 3);
+                    const title = document.createElement('p');
+                    title.className = 'text-sm font-semibold text-white mb-2';
+                    title.innerHTML = '<i class="fas fa-map-signs mr-2"></i> Sus próximos destinos:';
+                    container.appendChild(title);
+
+                    const tagsContainer = document.createElement('div');
+                    tagsContainer.className = 'flex flex-wrap justify-center gap-2';
+                    
+                    plansToShow.forEach(plan => {
+                        const tag = document.createElement('span');
+                        tag.className = 'bg-fuchsia-500/50 text-white text-xs font-bold px-3 py-1 rounded-full border border-fuchsia-400';
+                        tag.textContent = plan;
+                        tagsContainer.appendChild(tag);
+                    });
+                    
+                    container.appendChild(tagsContainer);
+                }
+            }
+
+            $('#add-to-proposal-btn-x365').addEventListener('click', (e) => {
+                let proposal = JSON.parse(localStorage.getItem('proposal')) || [];
+                if (!proposal.some(item => item.id === 'x365_beneficio')) {
+                    proposal.push({
+                        id: 'x365_beneficio',
+                        producto: 'Xperience 365',
+                        detalle: 'Acceso a plataforma de ahorros',
+                        ahorro: 0
+                    });
+                    localStorage.setItem('proposal', JSON.stringify(proposal));
+                }
+                handleAddToProposalFeedback(e.target);
+            });
+
+            // =================================
+            // LÓGICA COLUMNA 3: RCI (CON NUEVA LÓGICA)
+            // =================================
+            const precioPublicoRCI = 4000;
+            const precioSocioRCI = 818;
+            const ahorroBaseRCI = precioPublicoRCI - precioSocioRCI;
+            
+            function calcularYMostrarAhorroRCI() {
+                const semanas = parseInt($('#semanas-slider').value);
+                const ahorroTotal = semanas * ahorroBaseRCI;
+                $('#semanas-valor').textContent = semanas;
+                $('#out-ahorro').textContent = fmt(ahorroTotal) + ' USD';
+
+                // Actualizar texto explicativo
+                const textoExplicativo = $('#rci-explanation');
+                if (semanas === 1) {
+                    textoExplicativo.innerHTML = `En lugar de pagar <strong>${fmt(precioPublicoRCI)}</strong> por una semana, como socio solo pagas <strong>${fmt(precioSocioRCI)}</strong>.`;
+                } else {
+                    textoExplicativo.innerHTML = `En lugar de pagar <strong>${fmt(precioPublicoRCI * semanas)}</strong> por ${semanas} semanas, como socio solo pagarías <strong>${fmt(precioSocioRCI * semanas)}</strong>.`;
+                }
+            }
+
+            $('#show-rci-calculator-btn').addEventListener('click', (e) => {
+                $('#rci-calculator').classList.toggle('visible');
+                e.currentTarget.querySelector('.fa-chevron-down').classList.toggle('rotate-180');
+            });
+
+            $('#semanas-slider').addEventListener('input', calcularYMostrarAhorroRCI);
+            
+            $('#add-to-proposal-btn-rci').addEventListener('click', (e) => {
+                const semanasActuales = parseInt($('#semanas-slider').value);
+                const ahorroAGuardar = semanasActuales * ahorroBaseRCI;
+
+                let proposal = JSON.parse(localStorage.getItem('proposal')) || [];
+                proposal = proposal.filter(item => item.id !== 'rci_beneficio');
+                
+                proposal.push({
+                    id: 'rci_beneficio',
+                    producto: 'RCI Semanas',
+                    detalle: `${semanasActuales} semana(s)`,
+                    ahorro: ahorroAGuardar
+                });
+                localStorage.setItem('proposal', JSON.stringify(proposal));
+                handleAddToProposalFeedback(e.target);
+            });
+
+            // --- INICIALIZACIÓN DE TODAS LAS FUNCIONES ---
+            updateXcaretCalculations();
+            renderParks();
+            personalizeX365();
+            calcularYMostrarAhorroRCI();
+        });
+    </script>
+</body>
+</html>

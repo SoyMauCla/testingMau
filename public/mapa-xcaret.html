@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>MDC · Xcaret · Mapa Interactivo</title>
+<style>
+  :root{
+    --mdc:#ff0a78; --xcaret:#00b6bd; --deep:#072a3a;
+    --bg:#fff; --text:#0f172a; --muted:#64748b;
+    --card-bg:#f8fafc; --border:#e5e7eb; --chip-bg:#f3f4f6;
+  }
+  *{box-sizing:border-box}
+  html,body{
+    margin:0; padding:0;
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial;
+    overflow: hidden;
+  }
+
+  #map-container { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 1; }
+  #map-container img { width: 100%; height: 100%; object-fit: cover; }
+  #open-filters-btn { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 15; width: 60px; height: 60px; background: linear-gradient(45deg, var(--mdc), var(--xcaret)); color: white; border: none; border-radius: 50%; box-shadow: 0 4px 20px rgba(0,0,0,0.3); cursor: pointer; display: flex; justify-content: center; align-items: center; font-size: 28px; transition: transform 0.3s ease; }
+  #open-filters-btn:hover { transform: translateX(-50%) scale(1.1); }
+  #controls-panel { position: fixed; bottom: 0; left: 0; width: 100%; z-index: 10; padding: 12px; transform: translateY(100%); transition: transform 0.4s ease-in-out; }
+  #controls-panel.visible { transform: translateY(0); }
+  .controls-content { max-width: 1200px; margin: 0 auto; padding: 16px; background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-radius: 20px 20px 0 0; border: 1px solid rgba(255, 255, 255, 0.2); box-shadow: 0 -4px 20px rgba(0,0,0,0.1); }
+  .controls{display:grid;gap:12px;}
+  .row{display:flex;gap:8px;flex-wrap:wrap; align-items: center;}
+  .chip{background:var(--chip-bg);border:1px solid var(--border);border-radius:999px; padding:8px 14px;font-size:14px;cursor:pointer;user-select:none; transition: all 0.2s ease;}
+  .chip.active{background:rgba(0,182,189,.2);border-color:var(--xcaret);color:var(--deep);font-weight:600}
+  #q{flex:1;min-width:240px;padding:10px 14px;border:1px solid var(--border);border-radius:12px;font-size:15px}
+
+  #modal-container {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 20;
+    display: none; justify-content: center; align-items: center; padding: 20px;
+  }
+  #modal-container.visible { display: flex; }
+  .modal-overlay {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.2);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    cursor: pointer;
+  }
+  .modal-content {
+    position: relative;
+    background: rgba(255, 255, 255, 0.45);
+    backdrop-filter: blur(25px); -webkit-backdrop-filter: blur(25px);
+    border: 1.5px solid rgba(255, 255, 255, 0.25);
+    border-radius: 16px; padding: 20px;
+    max-width: 1100px; width: 100%;
+    max-height: 90vh; overflow-y: auto;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+  }
+  .modal-close-btn {
+    position: absolute; top: 15px; right: 15px;
+    background: rgba(0,0,0,0.1); color: var(--deep);
+    border: none; border-radius: 50%;
+    width: 32px; height: 32px; font-size: 16px;
+    font-weight: bold; cursor: pointer; z-index: 5;
+  }
+  .grid{display:grid;grid-template-columns:repeat(auto-fit, minmax(320px, 1fr));gap:16px}
+  .card{
+    background: rgba(255, 255, 255, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius:14px; padding:16px;
+    color: var(--deep);
+    text-shadow: 0px 0px 5px rgba(255, 255, 255, 0.5);
+  }
+  .head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+  .id{display:flex;align-items:center;gap:8px}
+  .id img{height:34px; opacity: 0.8;}
+  .pill{font-size:12px;border-radius:999px;padding:5px 10px;border:0;color:#fff; background:linear-gradient(90deg,var(--mdc),var(--xcaret));font-weight:800}
+  .list{margin:8px 0 0 0; padding: 0; list-style-type: none;}
+  .list li{ margin-bottom: 8px; line-height: 1.5; padding-left: 20px; position: relative; }
+  .list li::before { content: '•'; position: absolute; left: 0; color: var(--xcaret); font-weight: bold; font-size: 1.2em; }
+</style>
+</head>
+<body>
+
+<div id="map-container">
+  <img src="assets/img/hero_mapa.jpg" alt="Mapa de Hoteles Xcaret">
+</div>
+
+<button id="open-filters-btn" title="Abrir filtros">
+  <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+</button>
+
+<div id="controls-panel">
+  <div class="controls-content">
+    <div class="controls">
+      <div class="row seg" id="segmento">
+        <div class="chip active" data-seg="casas">Casas</div>
+        <div class="chip" data-seg="rooftops">Rooftops</div>
+        <div class="chip" data-seg="restaurantes">Restaurantes</div>
+        <div class="chip" data-seg="chefs">Chefs</div>
+        <div class="chip" data-seg="actividades">Actividades</div>
+      </div>
+      <div class="row" id="hoteles">
+        <div class="chip active" data-hotel="all">Todos</div>
+        <div class="chip" data-hotel="mexico">Xcaret México</div>
+        <div class="chip" data-hotel="mexico2">México 2</div>
+        <div class="chip" data-hotel="arte">Xcaret Arte (16+ )</div>
+        <div class="chip" data-hotel="cdlp">Casa de la Playa (18+)</div>
+      </div>
+      <div class="row">
+        <input id="q" placeholder="Busca por palabra clave (ej. 'teens', 'vegano')">
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="modal-container">
+  <div class="modal-overlay"></div>
+  <div class="modal-content">
+    <button class="modal-close-btn" title="Cerrar">X</button>
+    <div class="grid" id="results"></div>
+  </div>
+</div>
+
+<script>
+const META_HOTELES = {
+  mexico:{logo:'hotel xcaret mexico.png',pill:'Familiar · All-Fun Inclusive',claim:'Caletas, ríos y mar para todas las edades.'},
+  mexico2:{logo:'hotel xcaret mexico.png',pill:'Expansión México 2',claim:'Más opciones por edad: toboganes, cine y nuevas casas.'},
+  arte:{logo:'hotel xcaret arte.png',pill:'Solo Adultos 16+',claim:'Creatividad + gastronomía de autor + rooftops.'},
+  cdlp:{logo:'hotel casa de la playa.png',pill:'Ultra Lujo 18+',claim:'63 suites con mayordomo y experiencias a medida.'},
+  all:{logo:'logo.png',pill:'Vista general',claim:'Selecciona un hotel para enfocar la conversación.'}
+};
+const DATA = {
+  casas:{
+    mexico:['Casa Agua — wellness junto a Muluk Spa.','Casa Fuego (18+) — frente al mar; privacidad y calma.','Casa Tierra — vistas Caribe y caletas.','Casa Espiral — ideal para grupos/eventos.','Casa Viento — familiar, cerca de Xiquillos y embarcadero.'],
+    mexico2:['Casa Luna — 0–9 años; Lunateca y Xiquit Inn.','Casa Cielo — multigeneracional; restaurantes y centro de negocios.','Casa Vida — entretenimiento familiar; toboganes y “Xinema”.','Casa Sol (teens) — rooftop juvenil + club adolescentes.','Casa Eclipse (18+) — refugio solo adultos entre agua y jardines.'],
+    arte:['Casa de los Artistas — taller de pintura; rooftop VIP.','Casa de la Música — taller de baile; sunsets con DJ.','Casa de la Paz — cocina vegana; spa y speakeasy El Deseo.','Casa de la Pirámide — alfarería; rooftop + wet bar.','Casa del Diseño — tejido; rooftop y bar.'],
+    cdlp:['Colecciones: Natural / Fiesta / Bienestar / Corazón.','Suites con alberca privada y canal de nado de 40 m.','Mayordomo 24/7 y experiencias personalizadas.']
+  },
+  rooftops:{
+    mexico:['Casa Fuego (18+) — infinity frente al Caribe.'],
+    mexico2:['Casa Sol (teens) — terraza juvenil.','Casa Luna — bar/cocina para adultos junto a área infantil.'],
+    arte:['Casa de los Artistas — vista panorámica.','Casa de la Música — DJ al atardecer.','Casa de la Paz — mixología herbal.','Casa de la Pirámide — wet bar.','Casa del Diseño — vistas mar/jungla.'],
+    cdlp:['Sky Rooftop — bar y cine en noches especiales.']
+  },
+  restaurantes:{
+    mexico:['Ha’ — alta cocina mexicana de autor (fine dining).','Xin-Gao — japonés contemporáneo (teppanyaki/robata/omakase).','La Trajinera — mariscos y antojos del mar.','Teatro del Río — cena show de 6 tiempos.','Chibalí — buffet familiar internacional + postres.','Las Cuevas — cortes y rodizio en cavernas.','Xinema — cine + street food mexicano.','Azul Nogada — cocina poblana contemporánea.','Chi’ — yucateca contemporánea.','Monarca — especialidades michoacanas.','La Silla — cortes del norte.','Costero — mar & veracruzano.','La Xentral — mercado & buffet.','Mercado de la Merced — antojitos.','Fuego — italiana–mexicana (18+).','BIO — 100% vegano.','Tama-Mon — tren de sushi & teppan.'],
+    arte:['Encanta — autor mexicano (degustación).','Kibi-Kibi — yucateco-libanés.','Cayuco — mar & parrilla.','Xaak — degustación mexicana contemporánea.','Tah-Xído — japonés contemporáneo.','Chino Poblano — fusión asiático-poblana.','Mercado de San Juan — desayunos/almuerzos.','Apapachoa — 100% vegano.'],
+    cdlp:['Tuch de Luna — Martha Ortiz.','Estero — Virgilio Martínez.','Centli — Hnos. Rivera-Río (sur).','Lumbre — Hnos. Rivera-Río (norte).']
+  },
+  chefs:{
+    mexico:['Carlos Gaytán — Ha’.'],
+    mexico2:['Guillermo G. Beristáin — Arriba Baja (Eclipse).'],
+    arte:['Paco Méndez — Encanta / Xinema.','Roberto Solís — Kibi-Kibi / Chi’.','Jonatan Gómez Luna — Chino Poblano.','Alejandro Ruiz — Cantina VI.AI.PY.'],
+    cdlp:['Martha Ortiz — Tuch de Luna.','Virgilio Martínez — Estero.','Hnos. Rivera-Río — Centli & Lumbre.']
+  },
+  actividades:{
+    mexico:['All-Fun Inclusive — parques y transportes incluidos.','Muluk Spa — hidroterapia y temazcal.'],
+    mexico2:['Toboganes y zona acuática familiar.','Dixtrito 1317 / Paxanguería — club y antro teen.','Xinema — sala de cine con snacks.'],
+    arte:['Talleres artísticos (tejido, pintura, alfarería, baile, cocina vegana).','El Deseo — speakeasy en Casa de la Paz.'],
+    cdlp:['Mayordomo 24/7 en cada suite.','Backstage Xcaret — accesos y experiencias VIP.','Rooftop Cinema — noches seleccionadas.']
+  }
+};
+
+const $results = document.getElementById('results');
+const $q = document.getElementById('q');
+const $modal = document.getElementById('modal-container');
+const $controlsPanel = document.getElementById('controls-panel');
+const $openFiltersBtn = document.getElementById('open-filters-btn');
+let currentSeg = 'casas';
+let currentHotel = 'all';
+const orden = ['mexico', 'mexico2', 'arte', 'cdlp'];
+function openModal() { $modal.classList.add('visible'); }
+function closeModal() { $modal.classList.remove('visible'); }
+function toggleControlsPanel() { $controlsPanel.classList.toggle('visible'); }
+function renderResults() {
+  const data = DATA[currentSeg];
+  let html = '';
+  const keys = currentHotel === 'all' ? orden : [currentHotel];
+  const v = $q.value.trim().toLowerCase();
+  keys.forEach(k => {
+    if (data[k]) {
+      const meta = META_HOTELES[k];
+      const filteredItems = data[k].filter(t => !v || t.toLowerCase().includes(v));
+      if (filteredItems.length > 0) {
+        html += `
+          <article class="card" data-tags="${k}">
+            <div class="head">
+              <div class="id"><img src="assets/img/${meta.logo}" alt="${k}"><span class="pill">${meta.pill}</span></div>
+            </div>
+            <ul class="list">${filteredItems.map(t => `<li>${t}</li>`).join('')}</ul>
+          </article>`;
+      }
+    }
+  });
+  if (!html) {
+    html = `<p class="sub" style="text-align:center; grid-column: 1 / -1; color: var(--deep); font-size: 16px;">No se encontraron resultados con los filtros actuales.</p>`;
+  }
+  $results.innerHTML = html;
+  if (!$modal.classList.contains('visible')) {
+    openModal();
+  }
+}
+$openFiltersBtn.addEventListener('click', toggleControlsPanel);
+document.querySelectorAll('#segmento .chip').forEach(ch => {
+  ch.addEventListener('click', () => {
+    document.querySelector('#segmento .chip.active').classList.remove('active');
+    ch.classList.add('active');
+    currentSeg = ch.dataset.seg;
+    renderResults();
+  });
+});
+document.querySelectorAll('#hoteles .chip').forEach(ch => {
+  ch.addEventListener('click', () => {
+    document.querySelector('#hoteles .chip.active').classList.remove('active');
+    ch.classList.add('active');
+    currentHotel = ch.dataset.hotel;
+    renderResults();
+  });
+});
+$q.addEventListener('input', renderResults);
+document.querySelector('.modal-close-btn').addEventListener('click', closeModal);
+document.querySelector('.modal-overlay').addEventListener('click', () => {
+    closeModal();
+    if ($controlsPanel.classList.contains('visible')) {
+        toggleControlsPanel();
+    }
+});
+
+// La llamada a renderResults() al final ha sido eliminada.
+
+</script>
+</body>
+</html>
+

@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=yes, maximum-scale=5, minimum-scale=1" />
+  <title>Xcaret | Calculadora de Valor All-Fun Inclusive</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+  <style>
+    :root {
+      --bg: #F8F9FA; --card: #FFFFFF; --border: #DEE2E6; --text: #212529; --muted: #6C757D;
+      --primary: #AD884A; --green: #00A799; --red: #D9534F; --blue: #3498DB;
+      --radius: 16px; --shadow: 0 8px 16px rgba(0, 0, 0, 0.05   );
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;font-weight:400; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;}
+    .shell{max-width:1200px;margin:16px auto 24px;padding:0 16px; position: relative;}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)}
+    .slide{display:none}
+    .slide.active{display:block}
+    .grid1, .grid2{display:grid;grid-template-columns:1.05fr 0.95fr;gap:14px}
+    @media (max-width:1024px){.grid1, .grid2{grid-template-columns:1fr}}
+    .panel, .kpi-block, .parks{padding:16px}
+    .section-title{display:flex;gap:8px;align-items:center;margin:0 0 10px;font-weight:700;color:var(--text)}
+    .input-group{margin-bottom:12px}
+    .input-label{display:block;margin-bottom:6px;font-size:14px;font-weight:600}
+    .input-wrapper{position:relative}
+    .currency{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted);font-weight:700}
+    .input-field{width:100%;padding:10px 12px 10px 30px;border:1px solid var(--border);border-radius:12px;background:#fff;color:var(--text);font-weight:600;outline:none; transition: all 0.2s ease;}
+    .input-field:focus{border-color:var(--primary);box-shadow:0 0 0 4px rgba(173, 136, 74, .15)}
+    .controls{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .control{border:1px solid var(--border);border-radius:12px;padding:12px;background:#F8F9FA}
+    .control-label{font-size:12px;font-weight:700;margin-bottom:6px}
+    input[type=range].slider{width:100%;accent-color:var(--primary)}
+    .slider-value{text-align:center;font-weight:700;color:var(--text)}
+    .summary{padding:12px}
+    .summary h4{margin:0 0 8px;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;font-weight:700}
+    .summary-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .summary-card{border:1px solid var(--border);border-radius:14px;padding:12px;background:#fff}
+    .summary-card .label{font-size:12px;color:var(--muted);font-weight:700;margin-bottom:6px}
+    .summary-card .value{font-size:clamp(18px,3.4vw,24px);font-weight:700}
+    .right1{display:flex;flex-direction:column;gap:12px;padding:12px}
+    .image-frame{border:1px solid var(--border);border-radius:14px;overflow:hidden;aspect-ratio:4/3;background:#eef2f7}
+    .image-frame img{width:100%;height:100%;object-fit:cover}
+    .price-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .price-card{padding:12px;text-align:center;border:1px solid var(--border);border-radius:14px;background:#fff}
+    .price-card.guest{border-left:5px solid var(--red)}
+    .price-card.member{border-left:5px solid var(--green)}
+    .amount{font-size:clamp(20px,3.4vw,30px);font-weight:700;margin-bottom:4px}
+    .amount.member{color:var(--green)} .amount.guest{color:var(--red)}
+    .desc{color:#334155;font-weight:500;font-size:13px}
+    .savings{border-radius:14px;padding:14px;color:#fff;text-align:center;background:linear-gradient(135deg, var(--primary) 0%, var(--green) 100%);box-shadow:0 8px 20px rgba(0, 167, 153, .25), 0 2px 4px rgba(0,0,0,.08)}
+    .savings .big{font-size:clamp(22px,4.6vw,34px);font-weight:700;text-shadow:0 2px 6px rgba(0,0,0,.35)}
+    .footer1{margin-top:10px;display:flex;justify-content:flex-end}
+    .btn{appearance:none;border:none;cursor:pointer;border-radius:999px;padding:12px 18px;font-weight:700; transition: all 0.2s ease-in-out;}
+    .btn-primary{background:var(--text);color:#fff;box-shadow:0 6px 12px rgba(0,0,0,.15); transform: translateY(0);}
+    .btn-primary:hover{background:var(--primary); transform: translateY(-2px); box-shadow:0 8px 20px rgba(173, 136, 74, .25);}
+    .btn-ghost{appearance:none;border:1px solid var(--border);background:#fff;color:var(--text);border-radius:10px;padding:10px 12px;font-weight:700}
+    .kpi-block{display:flex;flex-direction:column;gap:16px}
+    .parks{padding:16px}
+    .group-title{margin:6px 0 8px;color:var(--muted);font-weight:700;font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+    .toggle{appearance:none;border:1px solid var(--border);background:#fff;color:var(--text);border-radius:12px;padding:10px 12px;font-weight:700;display:flex;justify-content:space-between;align-items:center;width:100%;cursor:pointer;margin-bottom:8px; transition: all 0.2s ease;}
+    .toggle[aria-pressed="true"]{color:var(--green); border-color:var(--green);box-shadow:0 0 0 4px rgba(0, 167, 153, .15)}
+    .badge{font-weight:800;color:var(--primary);background:rgba(173, 136, 74, .08);border:1px solid rgba(173, 136, 74, .2);border-radius:999px;padding:2px 8px;font-size:12px}
+    .badge.priceless { background: var(--primary); color: white; border-color: var(--primary); }
+    .nav2{margin-top:8px;display:flex;justify-content:space-between;gap:8px}
+    .value-meter { border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; }
+    .meter-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+    .meter-label { font-size: 14px; font-weight: 600; color: var(--muted); }
+    .meter-value { font-size: 18px; font-weight: 700; color: var(--text); }
+    .meter-bar-container { width: 100%; background-color: #e9ecef; border-radius: 8px; height: 24px; overflow: hidden; position: relative; }
+    .meter-bar { height: 100%; width: 0; border-radius: 8px; background-color: var(--blue); transition: width 0.4s ease-out, background-color 0.4s ease; }
+    .meter-bar-text { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: white; font-size: 12px; font-weight: 700; text-shadow: 0 1px 2px rgba(0,0,0,0.4); }
+    .final-result { text-align: center; padding: 12px; border-radius: 14px; margin-top: 12px; transition: background .3s ease; }
+    .final-result .headline { font-size: clamp(18px, 4vw, 28px); font-weight: 800; margin-bottom: 4px; }
+    .final-result .subtext { font-size: 14px; font-weight: 500; }
+    .result-paying { background: #f8f9fa; border: 1px solid var(--border); }
+    .result-saving { background: linear-gradient(135deg, var(--primary) 0%, var(--green) 100%); color: white; box-shadow: 0 8px 20px rgba(0, 167, 153, .25);}
+    .gourmet-breakdown { background-color: #F8F9FA; border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-top: 8px; font-size: 13px; color: var(--muted); display: none; }
+    .gourmet-breakdown.visible { display: block; }
+    .gourmet-breakdown strong { color: var(--text); font-weight: 700; }
+    .btn-secondary { background: #fff; color: var(--primary); border: 1px solid var(--primary); padding: 8px 16px; font-size: 14px; margin-top: 12px; width: 100%; }
+    .btn-secondary:hover { background: rgba(173, 136, 74, .05); }
+    .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.6); z-index: 998; display: none; align-items: center; justify-content: center; }
+    .modal-overlay.visible { display: flex; }
+    .modal-content { background: var(--bg); border-radius: var(--radius); box-shadow: 0 20px 40px rgba(0,0,0,0.3); width: 90%; max-width: 600px; max-height: 90vh; overflow-y: auto; padding: 24px; position: relative; }
+    .modal-close { position: absolute; top: 12px; right: 12px; background: #e9ecef; border: none; border-radius: 50%; width: 32px; height: 32px; font-size: 16px; cursor: pointer; color: var(--muted); }
+    .modal-title { font-size: 24px; font-weight: 800; color: var(--primary); margin: 0 0 8px; }
+    .modal-subtitle { font-size: 16px; color: var(--muted); margin: 0 0 20px; }
+    .summary-section { margin-bottom: 20px; }
+    .summary-section h4 { font-size: 14px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); border-bottom: 1px solid var(--border); padding-bottom: 6px; margin: 0 0 12px; }
+    .summary-item { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; font-weight: 600; }
+    .summary-item i { color: var(--green); font-size: 16px; width: 20px; text-align: center; }
+  </style>
+</head>
+<body>
+
+  <main class="shell">
+    <section id="slide1" class="slide active">
+      <div class="grid1">
+        <div class="card panel">
+          <h3 class="section-title"><i class="fas fa-calculator"></i> Tarifas por noche / persona</h3>
+          <div class="input-group">
+            <label class="input-label" for="precioHuesped"><i class="fas fa-user"></i> Precio huésped regular</label>
+            <div class="input-wrapper"><span class="currency">$</span><input type="number" id="precioHuesped" class="input-field" placeholder="p. ej. 500" min="1" step="0.01" /></div>
+          </div>
+          <div class="input-group">
+            <label class="input-label" for="precioSocio"><i class="fas fa-crown"></i> Precio miembro MDC</label>
+            <div class="input-wrapper"><span class="currency">$</span><input type="number" id="precioSocio" class="input-field" placeholder="p. ej. 250" min="1" step="0.01" /></div>
+          </div>
+          <h3 class="section-title" style="margin-top:12px"><i class="fas fa-cogs"></i> Configuración de Estancia</h3>
+          <div class="controls">
+            <div class="control">
+              <div class="control-label"><i class="fas fa-moon"></i> Noches</div>
+              <input type="range" id="noches" class="slider" min="1" max="14" value="1" />
+              <div class="slider-value"><span id="labelNoches">1</span></div>
+            </div>
+            <div class="control">
+              <div class="control-label"><i class="fas fa-users"></i> Personas</div>
+              <input type="range" id="personas" class="slider" min="1" max="10" value="2" />
+              <div class="slider-value"><span id="labelPersonas">2</span></div>
+            </div>
+          </div>
+          <div class="card summary" style="margin-top:12px">
+            <h4>Resumen de Estancia</h4>
+            <div class="summary-grid">
+              <div class="summary-card"><div class="label">Personas</div><div class="value" id="sumPersonas">2</div></div>
+              <div class="summary-card"><div class="label">Noches</div><div class="value" id="sumNoches">1</div></div>
+              <div class="summary-card"><div class="label">Total Noches-Persona</div><div class="value" id="sumNochesTotal">2</div></div>
+            </div>
+          </div>
+        </div>
+        <aside class="card right1">
+          <!-- ===== INICIO DE LA CORRECCIÓN ===== -->
+          <div class="image-frame"><img src="images/lateral.jpg" alt="Inspiración Xcaret" /></div>
+          <!-- ===== FIN DE LA CORRECCIÓN ===== -->
+          <div class="price-row">
+            <div class="price-card guest"><div class="amount guest" id="totalHuesped">$0</div><div class="desc">Costo total sin membresía</div></div>
+            <div class="price-card member"><div class="amount member" id="totalSocio">$0</div><div class="desc">Costo total con membresía</div></div>
+          </div>
+          <div class="savings"><div class="big" id="ahorro">$0</div><div><span id="porcentajeAhorro">0%</span> de ahorro solo en estancia</div></div>
+          <div class="footer1"><button class="btn btn-primary" id="toSlide2">Calcular Mi Ahorro Total →</button></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="slide2" class="slide">
+      <div class="grid2">
+        <div class="card kpi-block">
+          <div class="value-meter">
+            <div class="meter-header">
+              <span class="meter-label">Costo de Estancia (Tarifa Socio )</span>
+              <span class="meter-value" id="costoEstanciaTotal">$0</span>
+            </div>
+            <p style="font-size: 12px; color: var(--muted); margin: -4px 0 12px 0;">Costo total por <strong id="nochesEstancia">1</strong> noche(s) para <strong id="personasEstancia">2</strong> persona(s).</p>
+          </div>
+          <div class="value-meter">
+            <div class="meter-header">
+              <span class="meter-label">Valor Total Incluido</span>
+              <span class="meter-value" id="valorTotalIncluido">$0</span>
+            </div>
+            <div class="meter-bar-container">
+              <div id="valorTotalBar" class="meter-bar"><span id="valorTotalBarText" class="meter-bar-text"></span></div>
+            </div>
+            <p style="font-size: 12px; color: var(--muted); margin: 8px 0 0 0;">El valor de parques, comidas y traslados que estás cubriendo.</p>
+          </div>
+          <div id="finalResult" class="final-result result-paying">
+            <div id="finalResultHeadline" class="headline">Selecciona parques y extras</div>
+            <div id="finalResultSubtext" class="subtext">Elige lo que quieres disfrutar para ver la magia.</div>
+          </div>
+          <button id="showSummaryBtn" class="btn btn-secondary" style="display: none;"><i class="fa-solid fa-wand-magic-sparkles"></i> Revela el Resumen de Tus Vacaciones</button>
+          <div class="nav2"><button class="btn-ghost" id="backSlide1">← Volver a Estancia</button></div>
+        </div>
+        <aside class="card parks">
+          <div class="group-title">Parques y Tours</div>
+          <div id="parksList"></div>
+          <div class="group-title" style="margin-top:16px;">Experiencias Gourmet y Extras</div>
+          <p style="font-size: 12px; color: var(--muted); margin: -4px 0 12px 0;">Selecciona los consumos de un día. Se calculará el valor total.</p>
+          <div id="gourmetList"></div>
+          <div id="gourmetBreakdown" class="gourmet-breakdown"></div>
+          <div class="group-title" style="margin-top:16px;">Traslados de Lujo</div>
+          <p style="font-size: 12px; color: var(--muted); margin: -4px 0 12px 0;">Comienza la experiencia desde que llegas.</p>
+          <div id="transportList"></div>
+          <div class="nav2" style="margin-top:16px;"><button class="btn-ghost" id="clearSel">Limpiar selección</button></div>
+        </aside>
+      </div>
+    </section>
+
+  <div id="summaryModal" class="modal-overlay">
+    <div class="modal-content">
+      <button id="closeModalBtn" class="modal-close">&times;</button>
+      <h3 class="modal-title">¡Tus Vacaciones de Ensueño!</h3>
+      <p class="modal-subtitle">Este es el resumen de la increíble experiencia que has construido.</p>
+      <div id="modalSummaryContent"></div>
+    </div>
+  </div>
+
+  <script>
+    const state = {
+        personas: 2, noches: 1, precioHuesped: 0, precioSocio: 0, moneda: 'USD', fx: 1,
+        selectedParks: new Set(), selectedGourmet: new Set(), selectedTransport: new Set(),
+        confettiFired: false, 
+    };
+    const $ = (sel) => document.getElementById(sel);
+    const precioHuespedInput = $("precioHuesped"), precioSocioInput = $("precioSocio");
+    const nochesSlider = $("noches"), personasSlider = $("personas");
+    const labelNoches = $("labelNoches"), labelPersonas = $("labelPersonas");
+    const totalHuespedEl = $("totalHuesped"), totalSocioEl = $("totalSocio");
+    const ahorroEl = $("ahorro"), porcentajeEl = $("porcentajeAhorro");
+    const sumPersonas = $("sumPersonas"), sumNoches = $("sumNoches"), sumNochesTotal = $("sumNochesTotal");
+    const costoEstanciaTotalEl = $("costoEstanciaTotal"), nochesEstanciaEl = $("nochesEstancia"), personasEstanciaEl = $("personasEstancia");
+    const valorTotalIncluidoEl = $("valorTotalIncluido"), valorTotalBar = $("valorTotalBar"), valorTotalBarText = $("valorTotalBarText");
+    const finalResultEl = $("finalResult"), finalResultHeadlineEl = $("finalResultHeadline"), finalResultSubtextEl = $("finalResultSubtext");
+    const parksListEl = $("parksList"), gourmetListEl = $("gourmetList"), transportListEl = $("transportList");
+    const gourmetBreakdownEl = $("gourmetBreakdown");
+    const clearSelBtn = $("clearSel"), slide1 = $("slide1"), slide2 = $("slide2");
+    const toSlide2Btn = $("toSlide2"), backSlide1Btn = $("backSlide1");
+    const showSummaryBtn = $("showSummaryBtn"), summaryModal = $("summaryModal"), closeModalBtn = $("closeModalBtn"), modalSummaryContent = $("modalSummaryContent");
+    const BASE_PARKS_USD = [
+      { id:'xcaret', name:'Xcaret Park', price:209.99, icon: 'fa-solid fa-tree' }, { id:'xelha', name:'Xel-Há Park', price:164.99, icon: 'fa-solid fa-fish-fins' },
+      { id:'xplor', name:'Xplor Park', price:194.99, icon: 'fa-solid fa-helmet-safety' }, { id:'xplor_f', name:'Xplor Fuego', price:164.99, icon: 'fa-solid fa-fire' },
+      { id:'xenses', name:'Xenses', price:114.99, icon: 'fa-solid fa-lightbulb' }, { id:'xoximilco', name:'Xoximilco', price:144.99, icon: 'fa-solid fa-music' },
+      { id:'xenotes', name:'Tour Xenotes', price:149.99, icon: 'fa-solid fa-water' }, { id:'xichen', name:'Tour Xichén', price:194.99, icon: 'fa-solid fa-monument' },
+    ];
+    const BASE_GOURMET_USD = [
+        { id: 'desayuno', name: 'Desayuno Gourmet Diario', price: 20, icon: 'fa-solid fa-mug-saucer' }, { id: 'comida', name: 'Comida Gourmet Diaria', price: 30, icon: 'fa-solid fa-utensils' },
+        { id: 'cena', name: 'Cena Gourmet Diaria', price: 50, icon: 'fa-solid fa-bell-concierge' }, { id: 'cena_esp', name: 'Cena Especial de Autor', price: 100, icon: 'fa-solid fa-star' },
+        { id: 'bebidas', name: 'Bebidas & Snacks en Piscina', price: 30, icon: 'fa-solid fa-martini-glass-citrus' },
+    ];
+    const BASE_TRANSPORT_USD = [
+        { id: 'llegada', name: 'Transporte Aeropuerto -> Hotel', price: 75, icon: 'fa-solid fa-plane-arrival' },
+        { id: 'salida', name: 'Transporte Hotel -> Aeropuerto', price: 75, icon: 'fa-solid fa-plane-departure' },
+        { id: 'vip', name: 'Acceso Salón VIP Aeropuerto', price: 50, priceless: true, icon: 'fa-solid fa-crown' },
+    ];
+    let ALL_ITEMS = [];
+    const fmt = (amount) => new Intl.NumberFormat('en-US',{style:'currency',currency:state.moneda,minimumFractionDigits:0,maximumFractionDigits:0}).format(amount);
+    function calcularEstancia() {
+      state.precioHuesped = parseFloat(precioHuespedInput.value) || 0;
+      state.precioSocio = parseFloat(precioSocioInput.value) || 0;
+      state.noches = parseInt(nochesSlider.value) || 1;
+      state.personas = parseInt(personasSlider.value) || 1;
+      labelNoches.textContent = state.noches;
+      labelPersonas.textContent = state.personas;
+      const totalH = state.precioHuesped * state.noches * state.personas;
+      const totalS = state.precioSocio * state.noches * state.personas;
+      const ahorroEstancia = totalH - totalS;
+      const pct = totalH > 0 ? (ahorroEstancia / totalH) * 100 : 0;
+      totalHuespedEl.textContent = fmt(totalH);
+      totalSocioEl.textContent = fmt(totalS);
+      ahorroEl.textContent = fmt(ahorroEstancia);
+      porcentajeEl.textContent = `${Math.round(pct)}%`;
+      sumPersonas.textContent = state.personas;
+      sumNoches.textContent = state.noches;
+      sumNochesTotal.textContent = state.noches * state.personas;
+    }
+    function prepareSlide2() {
+        decideCurrency();
+        renderLists();
+        updateAFI();
+    }
+    function decideCurrency() {
+      const avgPrice = (state.precioSocio + state.precioHuesped) / 2;
+      if (avgPrice > 1500) { state.moneda = 'MXN'; state.fx = 17.5; } 
+      else { state.moneda = 'USD'; state.fx = 1; }
+      const applyFx = (item) => ({ ...item, price: +(item.price * state.fx) });
+      ALL_ITEMS = [
+          ...BASE_PARKS_USD.map(applyFx).map(it => ({...it, type: 'parks'})),
+          ...BASE_GOURMET_USD.map(applyFx).map(it => ({...it, type: 'gourmet'})),
+          ...BASE_TRANSPORT_USD.map(applyFx).map(it => ({...it, type: 'transport'}))
+      ];
+    }
+    function renderLists() {
+        parksListEl.innerHTML = ''; gourmetListEl.innerHTML = ''; transportListEl.innerHTML = '';
+        ALL_ITEMS.forEach(item => {
+            let container;
+            if (item.type === 'parks') container = parksListEl;
+            else if (item.type === 'gourmet') container = gourmetListEl;
+            else container = transportListEl;
+            renderToggle(item, container);
+        });
+    }
+    function renderToggle(item, container) {
+        const btn = document.createElement('button');
+        btn.type = 'button'; btn.className = 'toggle';
+        btn.dataset.id = item.id;
+        const selectedSet = state[`selected${item.type.charAt(0).toUpperCase() + item.type.slice(1)}`];
+        btn.setAttribute('aria-pressed', selectedSet.has(item.id));
+        const badgeClass = item.priceless ? 'badge priceless' : 'badge';
+        const badgeText = item.priceless ? 'PRICELESS' : fmt(item.price);
+        btn.innerHTML = `<span>${item.name}</span><span class="${badgeClass}">${badgeText}</span>`;
+        btn.addEventListener('click', () => toggleItem(btn, item.type));
+        container.appendChild(btn);
+    }
+    function toggleItem(btn, type) {
+      const { id } = btn.dataset;
+      const pressed = btn.getAttribute('aria-pressed') === 'true';
+      const stateKey = `selected${type.charAt(0).toUpperCase() + type.slice(1)}`;
+      const selectedSet = state[stateKey];
+      btn.setAttribute('aria-pressed', !pressed);
+      if (pressed) { selectedSet.delete(id); } else { selectedSet.add(id); }
+      updateAFI();
+    }
+    function computeSelectedTotal() {
+        let grandTotal = 0;
+        const parksValue = [...state.selectedParks].reduce((total, id) => {
+            const item = ALL_ITEMS.find(x => x.id === id);
+            return total + (item && !item.priceless ? item.price : 0);
+        }, 0);
+        const parksTotal = parksValue * state.personas;
+        grandTotal += parksTotal;
+        const gourmetDailyValue = [...state.selectedGourmet].reduce((total, id) => {
+            const item = ALL_ITEMS.find(x => x.id === id);
+            return total + (item && !item.priceless ? item.price : 0);
+        }, 0);
+        const gourmetTotal = gourmetDailyValue * state.personas * state.noches;
+        grandTotal += gourmetTotal;
+        const transportTotal = [...state.selectedTransport].reduce((total, id) => {
+            const item = ALL_ITEMS.find(x => x.id === id);
+            return total + (item && !item.priceless ? item.price : 0);
+        }, 0);
+                grandTotal += transportTotal;
+
+        // Actualizar el desglose gourmet
+        if (gourmetDailyValue > 0) {
+            gourmetBreakdownEl.innerHTML = `ℹ️ <strong>${fmt(gourmetDailyValue)}</strong> (valor diario p/p) × <strong>${state.personas}</strong> persona(s) × <strong>${state.noches}</strong> noche(s) = <strong>${fmt(gourmetTotal)}</strong> de valor total.`;
+            gourmetBreakdownEl.classList.add('visible');
+        } else {
+            gourmetBreakdownEl.classList.remove('visible');
+        }
+
+        return grandTotal;
+    }
+
+        function launchConfetti() {
+        const duration = 3 * 1000;
+        const animationEnd = Date.now() + duration;
+        const defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 1000 };
+        function randomInRange(min, max) { return Math.random() * (max - min) + min; }
+        const interval = setInterval(function() {
+            const timeLeft = animationEnd - Date.now();
+            if (timeLeft <= 0) return clearInterval(interval);
+            const particleCount = 50 * (timeLeft / duration);
+            confetti({ ...defaults, particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } });
+            confetti({ ...defaults, particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } });
+        }, 250);
+    }
+
+    function updateAFI() {
+      const costoEstancia = state.precioSocio * state.noches * state.personas;
+      const valorIncluido = computeSelectedTotal();
+      const resultadoNeto = costoEstancia - valorIncluido;
+      const wasSaving = finalResultEl.classList.contains('result-saving');
+
+      costoEstanciaTotalEl.textContent = fmt(costoEstancia);
+      nochesEstanciaEl.textContent = state.noches;
+      personasEstanciaEl.textContent = state.personas;
+      valorTotalIncluidoEl.textContent = fmt(valorIncluido);
+
+      const porcentajeCubierto = costoEstancia > 0 ? (valorIncluido / costoEstancia) * 100 : (valorIncluido > 0 ? 100 : 0);
+      valorTotalBar.style.width = `${Math.min(porcentajeCubierto, 100)}%`;
+      valorTotalBarText.textContent = `${Math.round(porcentajeCubierto)}% cubierto`;
+
+      if (porcentajeCubierto >= 100) {
+        valorTotalBar.style.backgroundColor = 'var(--green)';
+        valorTotalBarText.textContent = '¡Estancia cubierta!';
+      } else {
+        valorTotalBar.style.backgroundColor = 'var(--blue)';
+      }
+
+      if (resultadoNeto > 0) {
+        finalResultEl.className = 'final-result result-paying';
+        finalResultHeadlineEl.textContent = `Pagas solo ${fmt(resultadoNeto)}`;
+        finalResultSubtextEl.textContent = `Por tu estancia 5 Diamantes con todo lo que elegiste.`;
+        state.confettiFired = false;
+      } else {
+        finalResultEl.className = 'final-result result-saving';
+        finalResultHeadlineEl.textContent = `¡Ahorras ${fmt(Math.abs(resultadoNeto))}!`;
+        finalResultSubtextEl.textContent = `Tu estancia y consumos son cubiertos y además te ahorras esta cantidad.`;
+        
+        if (!wasSaving && !state.confettiFired && valorIncluido > 0) {
+            launchConfetti();
+            state.confettiFired = true;
+        }
+      }
+      
+      if (valorIncluido === 0) {
+        finalResultHeadlineEl.textContent = 'Selecciona parques y extras';
+        finalResultSubtextEl.textContent = 'Elige lo que quieres disfrutar para ver la magia.';
+        state.confettiFired = false;
+        showSummaryBtn.style.display = 'none';
+      } else {
+        showSummaryBtn.style.display = 'block';
+      }
+    }
+
+    function generateSummaryHTML() {
+        let html = '';
+        const sections = {
+            transport: { title: 'Traslados y Bienvenida', items: state.selectedTransport, icon: 'fa-solid fa-jet-fighter-up' },
+            parks: { title: 'Parques y Aventuras', items: state.selectedParks, icon: 'fa-solid fa-compass' },
+            gourmet: { title: 'Experiencias Gourmet', items: state.selectedGourmet, icon: 'fa-solid fa-utensils' }
+        };
+
+        for (const key in sections) {
+            const section = sections[key];
+            if (section.items.size > 0) {
+                html += `<div class="summary-section"><h4><i class="${section.icon}"></i> ${section.title}</h4>`;
+                section.items.forEach(id => {
+                    const item = ALL_ITEMS.find(it => it.id === id);
+                    if (item) {
+                        html += `<div class="summary-item"><i class="${item.icon}"></i> ${item.name}</div>`;
+                    }
+                });
+                html += `</div>`;
+            }
+        }
+        return html || '<p>No has seleccionado ninguna actividad. ¡Vuelve y crea tus vacaciones soñadas!</p>';
+    }
+
+    function goToSlide(slideNum) {
+        slide1.classList.toggle('active', slideNum === 1);
+        slide2.classList.toggle('active', slideNum === 2);
+        if (slideNum === 2) {
+            state.confettiFired = false;
+            prepareSlide2();
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // --- Event Listeners ---
+    toSlide2Btn.addEventListener("click", () => goToSlide(2));
+    backSlide1Btn.addEventListener("click", () => goToSlide(1));
+
+    [precioHuespedInput, precioSocioInput, nochesSlider, personasSlider].forEach(el => {
+        el.addEventListener("input", calcularEstancia);
+    });
+    
+    clearSelBtn.addEventListener('click', () => {
+      state.selectedParks.clear();
+      state.selectedGourmet.clear();
+      state.selectedTransport.clear();
+      renderLists(); 
+      updateAFI();
+    });
+
+    showSummaryBtn.addEventListener('click', () => {
+        modalSummaryContent.innerHTML = generateSummaryHTML();
+        summaryModal.classList.add('visible');
+    });
+
+    closeModalBtn.addEventListener('click', () => {
+        summaryModal.classList.remove('visible');
+    });
+
+    summaryModal.addEventListener('click', (e) => {
+        if (e.target === summaryModal) {
+            summaryModal.classList.remove('visible');
+        }
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+        calcularEstancia();
+    });
+  </script>
+</body>
+</html>

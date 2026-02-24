@@ -1,0 +1,331 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Dashboard Styles */
+.main-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 50vh;
+  background-image: url('/img/fondo.jpg');
+  background-size: cover;
+  background-position: center;
+  z-index: -1;
+}
+
+.main-container::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 50vh;
+  background: linear-gradient(180deg, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0) 50%, hsl(var(--background)) 100%);
+  z-index: -1;
+}
+
+.benefit-card {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.benefit-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.2);
+}
+
+.card-content {
+  transition: opacity 0.3s ease;
+}
+
+.benefit-card .explore-btn {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  transform: translateY(100%);
+  transition: transform 0.3s ease;
+  opacity: 0;
+}
+
+.benefit-card:hover .explore-btn {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.text-shadow {
+  text-shadow: 0px 2px 5px rgba(0, 0, 0, 0.5);
+}
+
+.visited-check {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background-color: #10b981;
+  color: white;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+  z-index: 10;
+}
+
+.benefit-card.visited .visited-check {
+  display: flex;
+}
+
+/* Presentation System - História Xcaret Design Tokens */
+
+@layer base {
+  :root {
+    /* Base colors - MDC Corporate */
+    --background: 210 17% 98%;
+    --foreground: 213 100% 17.8%;
+
+    /* Slide system */
+    --slide-background: 0 0% 0%;
+    --slide-overlay: 0 0% 0%;
+    --slide-overlay-opacity: 0.85;
+    
+    /* Welcome slide gradient */
+    --welcome-gradient-from: 210 41% 23%;
+    --welcome-gradient-to: 220 39% 16%;
+    
+    /* Interactive elements */
+    --interactive-button-bg: 0 0% 100%;
+    --interactive-button-bg-opacity: 0.2;
+    --interactive-button-border: 0 0% 100%;
+    --interactive-button-border-opacity: 0.4;
+    --interactive-button-text: 0 0% 100%;
+    --interactive-button-hover-bg: 0 0% 100%;
+    --interactive-button-hover-text: 0 0% 0%;
+    --interactive-button-answered: 142 76% 73%;
+    
+    /* Action buttons */
+    --action-bar-bg: 0 0% 0%;
+    --action-bar-bg-opacity: 0.7;
+    --action-bar-blur: 15px;
+    --action-bar-border: 0 0% 100%;
+    --action-bar-border-opacity: 0.2;
+    --action-button-bg: 0 0% 100%;
+    --action-button-bg-opacity: 0.1;
+    --action-button-hover-bg: 0 0% 100%;
+    --action-button-hover-bg-opacity: 0.2;
+    
+    /* Modal system */
+    --modal-overlay-bg: 0 0% 0%;
+    --modal-overlay-bg-opacity: 0.7;
+    --modal-backdrop-blur: 5px;
+    --modal-container-bg: 210 17% 94%;
+    --modal-close-bg: 0 0% 0%;
+    --modal-close-bg-opacity: 0.5;
+    
+    /* Video modal system */
+    --video-modal-header-bg: 0 0% 0%;
+    --video-modal-header-bg-opacity: 0.9;
+    --video-modal-tip-bg: 0 0% 0%;
+    --video-modal-tip-bg-opacity: 0.8;
+    
+    /* Indicators */
+    --indicator-bg: 0 0% 0%;
+    --indicator-bg-opacity: 0.6;
+    --indicator-text: 0 0% 100%;
+
+    /* MDC Corporate Colors */
+    --primary: 334 100% 44.9%;         /* #e4007c - Pink corporativo */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 213 100% 17.8%;       /* #002d5a - Azul corporativo */
+    --secondary-foreground: 0 0% 100%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 213 100% 17.8%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 334 100% 44.9%;
+    --accent: 334 100% 94%;
+    --accent-foreground: 334 100% 44.9%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 213 100% 17.8%;
+    --mdc-gradient: linear-gradient(135deg, hsl(334 100% 44.9%) 0%, hsl(213 100% 17.8%) 100%);
+
+    /* Aliases used across Survey components */
+    --mdc-primary: var(--primary);
+    --mdc-secondary: var(--secondary);
+    --mdc-primary-foreground: var(--primary-foreground);
+    --mdc-secondary-foreground: var(--secondary-foreground);
+    
+    /* Survey System Colors */
+    --survey-bg: 210 17% 98%;            /* Light gray background */
+    --survey-card: 0 0% 100%;            /* White cards */
+    --survey-chip: 210 40% 96%;          /* Light chip background */
+    --survey-chip-selected: 334 100% 44.9%; /* MDC Pink for selected chips */
+    --survey-chip-hover: 334 100% 97%;   /* Pink tinted chip hover */
+    --survey-progress-bg: 0 0% 100% / 0.3;
+    --survey-text-primary: 213 100% 17.8%; /* MDC Blue for text */
+    --survey-text-secondary: 215.4 16.3% 46.9%;
+    --survey-border: 214.3 31.8% 91.4%;
+    --survey-input-focus: 334 100% 44.9%; /* MDC Pink for focus */
+    --survey-input-bg: 0 0% 100%;        /* White background for inputs */
+    
+    /* Typography */
+    --welcome-title-size: 2.5rem;
+    --welcome-subtitle-size: 1.2rem;
+    --welcome-subtitle-opacity: 0.7;
+    --interactive-title-size: 1.5rem;
+    --action-text-size: 12px;
+    --indicator-text-size: 0.9rem;
+    --hint-text-size: 0.9rem;
+    --hint-text-opacity: 0.5;
+    
+    /* Animations */
+    --slide-transition: opacity 0.4s ease-in-out;
+    --action-transition: all 0.2s ease;
+    --action-bar-transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+    --modal-transition: opacity 0.3s ease;
+    --modal-scale-transition: transform 0.3s ease;
+    
+    /* Layout */
+    --action-button-size: 60px;
+    --modal-border-radius: 16px;
+    --interactive-button-radius: 50px;
+    --action-button-radius: 50%;
+    --indicator-radius: 20px;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply m-0 p-0 w-full min-h-full;
+    background-color: hsl(var(--survey-bg));
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  }
+
+  html {
+    @apply m-0 p-0 w-full h-full;
+  }
+}
+
+/* Estilos de Impresión para PDF - Formato Carta Vertical */
+@media print {
+  @page {
+    size: letter portrait;
+    margin: 0.5in;
+  }
+
+  body {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  /* Ocultar elementos de navegación y controles */
+  .print\:hidden,
+  button:not(.print\:block),
+  [role="dialog"] > button:first-child {
+    display: none !important;
+  }
+
+  /* Ajustar el contenedor del diálogo para impresión */
+  [role="dialog"] {
+    position: static !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  /* Asegurar que el contenido se ajuste a una página */
+  .overflow-y-auto {
+    overflow: visible !important;
+  }
+
+  /* Reducir padding en secciones para ahorrar espacio */
+  .p-6 {
+    padding: 0.75rem !important;
+  }
+
+  .p-4 {
+    padding: 0.5rem !important;
+  }
+
+  .gap-6 {
+    gap: 0.75rem !important;
+  }
+
+  .gap-4 {
+    gap: 0.5rem !important;
+  }
+
+  /* Reducir tamaño de fuentes grandes */
+  .text-5xl {
+    font-size: 1.875rem !important;
+  }
+
+  .text-4xl {
+    font-size: 1.5rem !important;
+  }
+
+  .text-2xl {
+    font-size: 1.25rem !important;
+  }
+
+  /* Mantener colores de fondo y bordes */
+  .bg-gradient-to-br,
+  .bg-white,
+  .border,
+  .rounded-xl {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  /* Evitar saltos de página dentro de secciones importantes */
+  .rounded-xl,
+  .shadow-2xl {
+    page-break-inside: avoid;
+  }
+
+  /* Optimizar el tamaño del logo */
+  img[alt="Mexico Destination Club"] {
+    height: 2.5rem !important;
+  }
+
+  /* Ajustar logos de productos */
+  img[alt="Xcaret"],
+  img[alt="Xperience 365"],
+  img[alt="RCI"],
+  img[alt="Signature"],
+  img[alt="FlyBack"],
+  img[alt="XHARE"] {
+    height: 1.25rem !important;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
